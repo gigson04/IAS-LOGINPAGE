@@ -64,3 +64,16 @@ Keep the terminal open while using the app. To stop it, click the terminal and p
 - `templates/` and `static/` contain the pages and their styles/scripts.
 
 This launcher is for local development. Do not use Flask's development server to host the app publicly.
+
+## Deploy on Vercel
+
+The Flask app can run on Vercel, but deployed user accounts need a PostgreSQL database because Vercel Functions do not provide persistent local file storage.
+
+1. Create a PostgreSQL database with a hosted provider and copy its connection URL.
+2. Import this GitHub repository into Vercel. Keep the project root set to the folder containing `app.py` and `requirements.txt`.
+3. In the Vercel project settings, add these environment variables for Production (and Preview if needed):
+   - `DATABASE_URL`: the PostgreSQL connection URL from the database provider.
+   - `FLASK_SECRET_KEY`: a long, random secret value. Generate a different value from any local development key.
+4. Deploy the project. Vercel will install the root `requirements.txt` and use `app.py` as the Flask entry point.
+
+The app creates its `users` table on startup. Local development continues to use `login/users.db`; that file is ignored by Git. `COOKIE_SECURE` defaults to enabled on Vercel and can be set to `0` only for local HTTP development.
