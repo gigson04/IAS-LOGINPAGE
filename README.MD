@@ -1,222 +1,66 @@
 # IAS Login System
 
-A secure, minimalist login application built with **Python Flask**, **SQLite**, HTML, CSS, and JavaScript.
+This guide shows how to start the app on **Windows** or **macOS** and open it in your browser.
 
-## Features
+## 1. Open the project folder
 
-- Secure password hashing using Werkzeug (scrypt).
-- SQLite database for user accounts.
-- CSRF protection using Flask-WTF.
-- Login rate limiting (5 attempts per minute).
-- Server-side session management.
-- Secure HTTP response headers.
-- Responsive monochrome user interface.
-- Login and logout functionality.
-- Flash messages for login feedback.
+In VS Code, open the `IAS-LOGINPAGE` folder that contains `run.py` and the `login`, `static`, and `templates` folders. Open a terminal in VS Code (**Terminal > New Terminal**).
 
-## Project Structure
+Make sure the terminal is in that folder. The folder should contain `run.py`. If needed, change to it with `cd`:
 
-```text
-IAS-LOGINPAGE/
-│
-├── login/
-│   ├── app.py
-│   ├── requirements.txt
-│   └── users.db
-│
-├── templates/
-│   ├── login.html
-│   └── welcome.html
-│
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── confetti.js
-│
-├── .venv/
-├── start.sh
-└── README.md
+Windows example:
+
+```powershell
+cd path\to\IAS-LOGINPAGE
 ```
 
-## Requirements
-
-- Python 3.9 or newer
-- Internet access the first time you run the launcher, to install dependencies
-
-## Run on macOS or Windows
-
-Open a terminal in the project folder and run the same launcher. It creates a
-`.venv`, installs dependencies when needed, generates a Flask secret key, and
-starts the development server.
-
-macOS:
+macOS example:
 
 ```bash
-python3 run.py
+cd /path/to/IAS-LOGINPAGE
 ```
 
-Windows PowerShell or Command Prompt:
+## 2. Start the app
+
+Run the command for your computer:
+
+**Windows** (PowerShell or Command Prompt):
 
 ```powershell
 py -3 run.py
 ```
 
-Then open <http://127.0.0.1:5000>. Keep the terminal open while using the app;
-press `Ctrl+C` to stop it. The virtual environment is reused on later runs.
-
-## Access the Application
-
-Open your browser and visit:
-
-```text
-http://127.0.0.1:5000
-```
-
-**Important:** Keep the terminal open while using the application.
-
-To stop the server, press:
-
-```text
-CTRL + C
-```
-
-## Creating a User Account
-
-Make sure your virtual environment is activated and your Flask secret key is set.
-
-Run:
+**macOS** (Terminal):
 
 ```bash
-python3 -m flask --app login.app create-user
+python3 run.py
 ```
 
-Enter the following when prompted:
+On the first run, the launcher creates a `.venv` environment and installs the required packages. This needs an internet connection. Wait until the terminal says the app is starting.
 
-1. Username
-2. Password
-3. Confirm password
+## 3. Open the app
 
-Password requirements:
+In your browser, go to:
 
-- Minimum 12 characters.
-- Maximum 1024 characters.
-- Username must contain 3–80 characters.
-- Allowed username characters: letters, numbers, periods, underscores, and hyphens.
+<http://127.0.0.1:5000>
 
-## Database
+To make an account, choose the **Create account** link on the sign-in page. Usernames must be 3 to 80 characters and may use letters, numbers, dots, underscores, and hyphens. Passwords must be at least 12 characters.
 
-The application uses SQLite.
+Keep the terminal open while using the app. To stop it, click the terminal and press **Ctrl+C**.
 
-Database location:
+## If it does not start
 
-```text
-login/users.db
-```
+- **`py` is not recognized (Windows):** install Python 3 and enable the option to add Python to PATH, then reopen VS Code.
+- **`python3` is not found (macOS):** install Python 3, then reopen Terminal or VS Code.
+- **The address does not load:** check that the terminal still shows the server running. If it reports port 5000 is busy, stop the other server with **Ctrl+C** before starting this one.
+- **Packages fail to install:** check your internet connection and run the startup command again from the folder containing `run.py`.
 
-The database automatically initializes when the Flask application starts.
+## Project files
 
-User passwords are stored as secure password hashes, not plain text.
+- `run.py` starts the app and prepares its Python environment.
+- `login/app.py` contains the Flask routes and login logic.
+- `login/requirements.txt` lists the Python packages.
+- `login/users.db` stores account records.
+- `templates/` and `static/` contain the pages and their styles/scripts.
 
-## Security Implementation
-
-| Security Feature | Implementation |
-|---|---|
-| Password Protection | Werkzeug scrypt hashing |
-| CSRF Protection | Flask-WTF |
-| Login Rate Limiting | Flask-Limiter |
-| Session Security | HTTP-only cookies |
-| Session Expiration | 30 minutes |
-| Clickjacking Protection | X-Frame-Options |
-| MIME Sniffing Protection | X-Content-Type-Options |
-| Referrer Protection | Referrer-Policy |
-| Database | SQLite |
-
-## Troubleshooting
-
-### Error: No module named Flask
-
-Activate your virtual environment:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-python3 -m pip install -r login/requirements.txt
-```
-
-### Error: Could not open requirements.txt
-
-Make sure you are inside the main project folder.
-
-Check your current directory:
-
-```bash
-pwd
-```
-
-Use the correct requirements path:
-
-```bash
-python3 -m pip install -r login/requirements.txt
-```
-
-### Error: Set FLASK_SECRET_KEY before starting the application
-
-Generate a new key:
-
-```bash
-export FLASK_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
-```
-
-### Error: TemplateNotFound
-
-Check that your Flask configuration points to the correct folders:
-
-```python
-app = Flask(
-    __name__,
-    template_folder="../templates",
-    static_folder="../static"
-)
-```
-
-### Port 5000 is already in use
-
-Stop the existing Flask process with `CTRL + C` in its terminal, or use another port:
-
-```bash
-python3 -m flask --app login.app run --debug --port 5001
-```
-
-## Development Notes
-
-- The `.venv` directory contains isolated Python dependencies.
-- The `login/users.db` file stores registered user accounts.
-- The `templates` directory contains the HTML pages.
-- The `static` directory contains CSS and JavaScript files.
-- The `start.sh` script simplifies application startup.
-
-## Important Security Notes
-
-- Never commit `.venv`, `users.db`, or secret keys to a public Git repository.
-- Keep `FLASK_SECRET_KEY` private.
-- Do not use Flask's debug server for public production hosting.
-- Use HTTPS and a production WSGI server when deploying publicly.
-- Configure a persistent secret key for production instead of generating a new one every time.
-
-## Author
-
-IAS Login System  
-Developed using Python Flask and SQLite.
-
----
-
-**Project Status:** Local Development  
-**Platform:** macOS  
-**Framework:** Flask  
-**Database:** SQLite  
-**Language:** Python, HTML, CSS, JavaScript
+This launcher is for local development. Do not use Flask's development server to host the app publicly.
