@@ -19,17 +19,11 @@
 
             <div class="brand">
                 <span class="brand-mark">g.</span>
-                <span class="brand-name">Gigs / ACCESS</span>
+                <span class="brand-name">Gigs</span>
             </div>
 
             <div class="heading">
-                <span class="eyebrow">SECURE AUTHENTICATION</span>
-
-                <h1>Welcome back.</h1>
-
-                <p>
-                    Enter your credentials to access your account.
-                </p>
+                <h1>Sign in</h1>
             </div>
 
             {% with messages = get_flashed_messages(with_categories=true) %}
@@ -53,7 +47,6 @@
                         type="text"
                         id="username"
                         name="username"
-                        placeholder="Enter your username"
                         autocomplete="username"
                         maxlength="80"
                         required
@@ -64,16 +57,12 @@
 
                 <div class="form-group">
 
-                    <div class="label-row">
-                        <label for="password">PASSWORD</label>
-                        <span class="field-note">REQUIRED</span>
-                    </div>
+                    <label for="password">PASSWORD</label>
 
                     <input
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="Enter your password"
                         autocomplete="current-password"
                         maxlength="1024"
                         required
@@ -83,7 +72,6 @@
 
                 <button type="submit" class="submit-button">
                     <span>Sign in</span>
-                    <span aria-hidden="true">↗</span>
                 </button>
 
             </form>
@@ -91,19 +79,7 @@
             <p class="account-prompt">
                 New here? <a href="{{ url_for('register') }}">Create an account</a>
             </p>
-
-            <div class="divider"></div>
-
-            <footer class="auth-footer">
-                <span>GIGS AUTHENTICATION SYSTEM</span>
-                <span>SECURE ACCESS / 01</span>
-            </footer>
-
         </section>
-
-        <p class="copyright">
-           CREATED BY: GIGSON AQUINO
-        </p>
 
     </main>
 
